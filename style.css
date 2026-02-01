@@ -1,0 +1,136 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  /* background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #2c5364); */
+  animation: backgroundShift 15s ease infinite;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  animation: backgroundGlow 10s infinite alternate;
+}
+
+
+
+
+@keyframes backgroundGlow {
+  0% {
+    background-position: left;
+  }
+  100% {
+    background-position: right;
+  }
+}
+
+.container {
+  backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 40px 30px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.2);
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  color: #00e5ff;
+  text-shadow: 0 0 5px #00e5ff, 0 0 10px #00e5ff;
+  margin-bottom: 25px;
+  font-size: 2em;
+}
+
+h2 {
+  color: #ffffff;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+ul {
+  list-style: none;
+  margin: 20px 0;
+}
+
+li {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 12px 20px;
+  margin: 10px 0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  color: #e0f7fa;
+}
+
+li:hover {
+  background: rgba(0, 229, 255, 0.3);
+  transform: scale(1.03);
+}
+
+button {
+  background: #00e5ff;
+  color: #000;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 10px #00e5ff, 0 0 20px #00e5ff;
+  transition: background 0.3s, transform 0.3s;
+}
+
+button:hover {
+  background: #18ffff;
+  transform: scale(1.05);
+}
+
+.hidden {
+  display: none;
+}
+
+#score {
+  font-size: 24px;
+  color: #76ff03;
+  font-weight: bold;
+  text-shadow: 0 0 5px #76ff03;
+}
+
+/* Extra glow animation (optional) */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 10px #00e5ff;
+  }
+  50% {
+    box-shadow: 0 0 20px #00e5ff;
+  }
+  100% {
+    box-shadow: 0 0 10px #00e5ff;
+  }
+}
+
+#start-btn,
+#restart-btn,
+#next-btn {
+  animation: pulse 2s infinite;
+}
